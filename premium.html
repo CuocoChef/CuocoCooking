@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuoco Premium - Unlock Advanced Features</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            color: #1A1A1A;
+            background: #f0f3ff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .hero-premium {
+            background: linear-gradient(135deg, #e24013 0%, #c23510 100%);
+            color: white;
+            padding: 140px 40px 80px;
+            text-align: center;
+        }
+        
+        .hero-premium h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+        
+        .hero-premium p {
+            font-size: 24px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .pricing-section {
+            padding: 80px 40px;
+            background: white;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: #f0f3ff;
+            border-radius: 24px;
+            padding: 48px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .pricing-card.featured {
+            background: linear-gradient(135deg, #e24013 0%, #c23510 100%);
+            color: white;
+            border: 4px solid #e24013;
+        }
+        
+        .pricing-card.featured .badge {
+            background: white;
+            color: #e24013;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #e24013;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        
+        .plan-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+        
+        .plan-price {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+        
+        .plan-price span {
+            font-size: 24px;
+            font-weight: 400;
+        }
+        
+        .plan-description {
+            font-size: 16px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+        
+        .features-list li {
+            padding: 12px 0;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .features-list li:before {
+            content: "✓";
+            font-weight: 900;
+            font-size: 20px;
+            color: #3a8232;
+        }
+        
+        .pricing-card.featured .features-list li:before {
+            color: white;
+        }
+        
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: #e24013;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #c23510;
+        }
+        
+        .pricing-card.featured .cta-button {
+            background: white;
+            color: #e24013;
+        }
+        
+        .pricing-card.featured .cta-button:hover {
+            background: #f0f3ff;
+        }
+        
+        .comparison-section {
+            padding: 80px 40px;
+            background: #f0f3ff;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 24px;
+            padding: 24px 0;
+            border-bottom: 1px solid #e0e0e0;
+            align-items: center;
+        }
+        
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+        
+        .comparison-row:first-child {
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .check {
+            text-align: center;
+            font-size: 24px;
+            color: #3a8232;
+        }
+        
+        .cross {
+            text-align: center;
+            font-size: 24px;
+            color: #ccc;
+        }
+        
+        footer {
+            background: #1A1A1A;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header style="position: fixed; top: 0; left: 0; right: 0; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; padding: 20px 0;">
+        <nav style="max-width: 1200px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" style="font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: #e24013; text-decoration: none;">Cuoco</a>
+            <div style="display: flex; gap: 40px; align-items: center;">
+                <a href="index.html#features" style="font-family: 'Josefin Sans', sans-serif; font-size: 16px; font-weight: 500; color: #1A1A1A; text-decoration: none;">Features</a>
+                <a href="premium.html" style="font-family: 'Josefin Sans', sans-serif; font-size: 16px; font-weight: 500; color: #e24013; text-decoration: none;">Premium</a>
+                <a href="https://forms.gle/khCAFeo1hh2JL2T5A" style="font-family: 'Josefin Sans', sans-serif; padding: 12px 28px; background: #e24013; color: white; border-radius: 8px; text-decoration: none; font-weight: 600;" target="_blank">Join Waitlist</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-premium">
+        <h1>Cook smarter with Premium</h1>
+        <p>One simple payment. Lifetime access. Unlock advanced features, personalized meal planning, and exclusive recipe collections—no subscriptions, no recurring charges.</p>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="pricing-card">
+                <div class="badge">Free</div>
+                <h3 class="plan-name">Basic</h3>
+                <div class="plan-price">$0<span>/forever</span></div>
+                <p class="plan-description">Perfect for getting started with home cooking</p>
+                <ul class="features-list">
+                    <li>Access to 100+ recipes</li>
+                    <li>Basic recipe generator</li>
+                    <li>Personal cookbook</li>
+                </ul>
+                <a href="https://forms.gle/khCAFeo1hh2JL2T5A" class="cta-button" target="_blank">Get Started Free</a>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="pricing-card featured">
+                <div class="badge">Most Popular</div>
+                <h3 class="plan-name">Premium</h3>
+                <div class="plan-price">$19.99<span> one-time</span></div>
+                <p class="plan-description">Pay once, own it forever</p>
+                <ul class="features-list">
+                    <li>Everything in Basic, plus:</li>
+                    <li>Unlimited recipe access (1000+)</li>
+                    <li>Smart grocery lists</li>
+                    <li>Complete nutrition information</li>
+                    <li>Progress tracking & achievements</li>
+                    <li>AI-powered meal planning</li>
+                    <li>Advanced dietary customization</li>
+                    <li>Ad-free experience</li>
+                </ul>
+                <a href="https://forms.gle/khCAFeo1hh2JL2T5A" class="cta-button" target="_blank">Get Premium Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="section-title">
+            <h2>Compare plans</h2>
+            <p style="font-size: 20px; color: #666;">See what's included with each plan</p>
+        </div>
+        <div class="comparison-table">
+            <div class="comparison-row">
+                <div>Feature</div>
+                <div style="text-align: center; font-weight: 700;">Basic</div>
+                <div style="text-align: center; font-weight: 700;">Premium</div>
+            </div>
+            <div class="comparison-row">
+                <div>Recipe Access</div>
+                <div class="check">✓</div>
+                <div class="check">✓</div>
+            </div>
+            <div class="comparison-row">
+                <div>Recipe Generator</div>
+                <div class="check">✓</div>
+                <div class="check">✓</div>
+            </div>
+            <div class="comparison-row">
+                <div>Personal Cookbook</div>
+                <div class="check">✓</div>
+                <div class="check">✓</div>
+            </div>
+            <div class="comparison-row">
+                <div>Grocery Lists</div>
+                <div class="cross">—</div>
+                <div class="check">✓</div>
+            </div>
+            <div class="comparison-row">
+                <div>Progress Tracking</div>
+                <div class="cross">—</div>
+                <div class="check">✓</div>
+            </div>
+            <div class="comparison-row">
+                <div>Nutrition Information</div>
+                <div class="cross">—</div>
+                <div class="check">✓</div>
+            </div>
+            <div class="comparison-row">
+                <div>AI Meal Planning</div>
+                <div class="cross">—</div>
+                <div class="check">✓</div>
+            </div>
+            <div class="comparison-row">
+                <div>Advanced Dietary Filters</div>
+                <div class="cross">—</div>
+                <div class="check">✓</div>
+            </div>
+            <div class="comparison-row">
+                <div>Ad-Free Experience</div>
+                <div class="cross">—</div>
+                <div class="check">✓</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Cuoco. Made with 🧡 for independent cooks everywhere.</p>
+    </footer>
+</body>
+</html>
